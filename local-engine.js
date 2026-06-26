@@ -1775,6 +1775,16 @@ const LocalAgentSimulationEngine = {
         6: `- **Contatti Business Angel**: Presentazione del modello di business a club di investitori privati nelle isole Canarie per espansione flotta.`,
         7: `- **Pianificazione Societaria**: Strutturazione di una SL (Società a Responsabilità Limitata) al raggiungimento delle 3 macchine attive.`,
         8: `- **Capital Plan**: Budget coperto da capitale proprio, piano sussidi locali avviato e roadmap finanziaria per flotta di 5 macchine definita.`
+      },
+      designer: {
+        1: `- **Design Visivo & Wrapping**: Studio dell'impatto visivo della macchina. Consigliamo un wrapping grafico a colori caldi (rosso/giallo) ad alta visibilità per stimolare l'appetito e superare la diffidenza culturale del cibo automatico.`,
+        2: `- **UX dello Schermo Touch**: Progettazione dell'interfaccia dell'acquisto. Il flusso di acquisto deve richiedere al massimo 3 tocchi (Seleziona, Conferma, Paga) per evitare abbandoni sul touchscreen.`,
+        3: `- **Branding del Punto Vendita**: Creazione di insegne LED e grafiche retroilluminate per rendere il chiosco attraente e sicuro anche nelle ore notturne, aumentando la fiducia del cliente.`,
+        4: `- **Micro-interazioni Fisiche**: Progettazione di stimoli sensoriali (es. una finestra di vetro illuminata per vedere la pizza che cuoce o un timer visivo digitale) per intrattenere l'utente durante l'attesa di 3 minuti.`,
+        5: `- **UI dei Pagamenti & Privacy**: Ottimizzazione visiva del terminale di pagamento e conformità delle schermate GDPR, garantendo testi chiari e leggibili anche alla luce diretta del sole.`,
+        6: `- **Asset Grafici MVP**: Realizzazione del mockup digitale della macchina in 3D e dei primi volantini con QR code per indirizzare gli utenti al sito web o geolocalizzazione.`,
+        7: `- **Ottimizzazione Grafica Touch**: Riduzione del peso delle immagini e delle animazioni dell'interfaccia del software touch per garantire transizioni fluide e tempi di risposta istantanei.`,
+        8: `- **Design Guideline della Flotta**: Creazione del brand book e delle linee guida di design definitive per garantire che ogni nuova macchina mantenga la stessa identità visiva coordinata.`
       }
     };
 
@@ -1893,6 +1903,16 @@ const LocalAgentSimulationEngine = {
         6: `- **Reinvestimento Cassa**: Destinazione del 100% dei primi ricavi alla crescita per evitare debito.`,
         7: `- **Aumento Capitale**: Strutturazione del piano di quote societarie per futuri co-fondatori o partner.`,
         8: `- **Investor Deck**: Pitch deck completato e pronto per essere presentato a partner e banche.`
+      },
+      designer: {
+        1: `- **Validazione Layout & UX**: Analisi preliminare della struttura visiva dell'MVP. Consigliamo di progettare una gerarchia visiva chiara con contrasti elevati tra testi e sfondi per massimizzare la leggibilità e l'acquisizione iniziale.`,
+        2: `- **Stress Test Coerenza**: Analisi del comportamento visivo. Consigliamo di mantenere la stessa palette cromatica (Navy/Gold/Cream) ed evitare sovrapposizioni o testi troppo vicini al logo su schermi mobili.`,
+        3: `- **GTM Design Strategy**: Progettazione di elementi di fiducia visiva (trust badges, loghi partner, foto reali) da posizionare "above the fold" per superare la diffidenza dell'utente al primo impatto.`,
+        4: `- **Growth Hack Visual**: Creazione di grafiche e micro-interazioni ad alto impatto emotivo (es. animazioni di caricamento, hover dinamici sui bottoni di CTA) per stimolare l'azione del lead.`,
+        5: `- **Compliance & Spaziature**: Verifica del design del cookie banner e dei form di consenso GDPR per fare in modo che non coprano elementi critici e siano facili da chiudere o accettare su mobile.`,
+        6: `- **Tech Design Stack**: Scelta degli strumenti di design (Figma, Canva) e integrazione di font web ottimizzati (Outfit per i titoli, Inter per i testi) per velocizzare il caricamento della pagina.`,
+        7: `- **Valutazione Costi Design**: Ottimizzazione delle risorse visive (immagini compresse in formato WebP, icone SVG in linea) per azzerare i tempi di caricamento e abbattere le perdite di traffico su mobile.`,
+        8: `- **Design Executive Summary**: Delineazione delle linee guida di brand definitive e del layout web consolidato per garantire la scalabilità dell'immagine coordinata del progetto.`
       }
     };
 

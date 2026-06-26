@@ -57,7 +57,7 @@ let state = {
     attachedFile: null,  // { name, type, size, content }
     attachedImage: null  // { mimeType, data }
   },
-  enabledAgents: ["cmo", "cfo", "cto", "coo", "capital", "clo", "cco", "cso", "cpo", "sourcing", "sales"], // Tutti abilitati di default
+  enabledAgents: ["cmo", "cfo", "cto", "coo", "capital", "clo", "cco", "cso", "cpo", "sourcing", "sales", "designer"], // Tutti abilitati di default
   chatHistory: [],
   contributions: {}, // Struttura: { phase: { agentKey: text } }
   orchestratorOutputs: {}, // Struttura: { phase: { text: "", questions: [] } }
@@ -139,7 +139,8 @@ const AGENT_METADATA = {
   cso: { name: "CSO / Customer Success", role: "Product-Market Fit & Retention", color: "#14b8a6", icon: "🤝" },
   cpo: { name: "CPO / Product Management", role: "Roadmap Prodotto & Specifiche MVP", color: "#f43f5e", icon: "📦" },
   sourcing: { name: "Sourcing & Logistics", role: "Fornitori, Catena di Approvvigionamento & MOQ", color: "#84cc16", icon: "🚛" },
-  sales: { name: "Head of Sales & Copy", role: "Funnel di Vendita & Copywriting Persuasivo", color: "#3b82f6", icon: "🗣️" }
+  sales: { name: "Head of Sales & Copy", role: "Funnel di Vendita & Copywriting Persuasivo", color: "#3b82f6", icon: "🗣️" },
+  designer: { name: "UI/UX & Web Designer", role: "Design Visivo, Layout Web & Esperienza Utente", color: "#ec4899", icon: "✨" }
 };
 
 // Definizioni dei sotto-team collaborativi dipartimentali per ciascun agente
@@ -241,6 +242,15 @@ const AGENT_SUBTEAMS = {
       { name: "Raffaella Marini", role: "Lead Generation Specialist", avatar: "👩‍💻" },
       { name: "Tommaso D'Amico", role: "B2B Sales Representative", avatar: "🤝" },
       { name: "Andrea Galli", role: "Sales Operations & CRM Automation Specialist", avatar: "⚙️" }
+    ]
+  },
+  designer: {
+    teamName: "Team di Design, UI/UX & Web Development",
+    members: [
+      { name: "Sofia Gallo", role: "Lead UI/UX Designer", avatar: "👩‍🎨" },
+      { name: "Claudio Rossi", role: "Frontend Developer", avatar: "👨‍💻" },
+      { name: "Valeria Neri", role: "Visual & Interaction Designer", avatar: "👩‍🎨" },
+      { name: "Daniele Moretti", role: "UX Researcher & Optimizer", avatar: "📊" }
     ]
   }
 };
