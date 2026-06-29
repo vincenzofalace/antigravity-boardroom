@@ -847,6 +847,39 @@ const LocalAgentSimulationEngine = {
         "Settimana 11-12: Analisi del tasso di riacquisto e introduzione del referral program."
       ]
     },
+    food_production_b2b: {
+      product: "il laboratorio di produzione alimentare / basi pizza precotte B2B",
+      client: "bar, ristoranti, pizzerie e piccoli supermercati (GDO locale)",
+      tech: "linea di produzione industriale semiprofessionale (impastatrice, stendi-pasta, tunnel di precottura, celle di stazionamento, confezionatrice sottovuoto)",
+      marketing: "agenti di commercio, fiere alimentari di settore (TuttoFood, Rimini Wellness), direct outreach B2B e cataloghi tecnici",
+      revenue: "vendita all'ingrosso di lotti/cassette di basi precotte a contratto di fornitura mensile ricorrente",
+      unit: "cassette / sacchi di basi pizza consegnati",
+      tam: 800000000,
+      sam: 80000000,
+      som: 3000000,
+      buyerPersona: {
+        avatar: "🏭",
+        name: "Marco Conti – Responsabile Acquisti Pizzeria",
+        demographics: "40 anni, Titolare di pizzeria/bar con 3 dipendenti, Rimini (RN)",
+        pains: "Costo e complessità di produrre l'impasto ogni giorno: farina, biga, tempi, errori di consistenza e personale. Deve garantire qualità costante anche nei picchi turistici estivi.",
+        gains: "Vuole una base precotta di qualità garantita, con packaging igienico sottovuoto, consegna settimanale puntuale, prezzo all'ingrosso concordato e scheda tecnica HACCP già pronta.",
+        channel: "Agenti di commercio locali, fiere alimentari B2B, passaparola tra ristoratori, direct mail con campione omaggio"
+      },
+      marketingChannels: [
+        { name: "Agenti di Commercio / Rete Vendita Diretta B2B", share: 45, cac: 80 },
+        { name: "Campioni Omaggio & Direct Outreach (Email + Telefono)", share: 30, cac: 25 },
+        { name: "Fiere Alimentari di Settore (TuttoFood, Sigep)", share: 15, cac: 200 },
+        { name: "LinkedIn B2B & Catalogo Digitale PDF", share: 10, cac: 15 }
+      ],
+      launchTimeline: [
+        "Settimana 1-2: Costituzione S.r.l. o ditta individuale, apertura partita IVA con codice Ateco 10.72 (produzione prodotti da forno), richiesta autorizzazione sanitaria ASL (ex DIA/SCIA).",
+        "Settimana 3-4: Allestimento laboratorio (impastatrice a spirale 20kg, tunnel precottura, cella di lievitazione a freddo) e redazione del Piano HACCP completo con tecnologo alimentare.",
+        "Settimana 5-6: Produzione dei primi lotti campione (50-100 basi in 3 formati: tonda 30cm, tonda 33cm, teglia). Confezionamento sottovuoto e etichettatura nutrizionale CE.",
+        "Settimana 7-8: Consegna gratuita di kit campione a 30 bar/pizzerie target nella provincia di Rimini. Raccolta feedback e accordo sui prezzi all'ingrosso.",
+        "Settimana 9-10: Firma dei primi 5-10 contratti di fornitura mensile. Setup del giro di consegna settimanale con furgone refrigerato.",
+        "Settimana 11-12: Prima fatturazione ricorrente, analisi dei costi di produzione reali e ottimizzazione della ricetta per portare il food cost unitario sotto il 35% del prezzo di vendita."
+      ]
+    },
     food_beverage: {
       product: "l'attività di somministrazione Food & Beverage",
       client: "clienti locali e turisti",
@@ -1161,6 +1194,18 @@ const LocalAgentSimulationEngine = {
     } else if (text.includes("e-commerce") || text.includes("shop") || text.includes("ecommerce") || text.includes("vendere online") || text.includes("sito web per vendere") || text.includes("negozio online")) {
       sector = "ecommerce";
     } else if (
+      // Laboratorio di produzione alimentare B2B: deve essere rilevato PRIMA di food_beverage generico
+      (text.includes("laborator") && (text.includes("pizz") || text.includes("alimentar") || text.includes("pasta") || text.includes("impasto") || text.includes("produzion"))) ||
+      (text.includes("pizz") && (text.includes("precott") || text.includes("precott") || text.includes("semilavorat") || text.includes("all'ingross") || text.includes("ingross") || text.includes("supermercati") || text.includes("supermercato") || text.includes("ristoranti") || text.includes("fornitura") || text.includes("fornire"))) ||
+      (text.includes("base pizza") || text.includes("basi pizza") || text.includes("basi per pizza") || text.includes("base per pizza")) ||
+      (text.includes("produzion") && (text.includes("pizz") || text.includes("pasta") || text.includes("alimentar") || text.includes("panif"))) ||
+      (text.includes("produrr") && (text.includes("pizz") || text.includes("pasta") || text.includes("alimentar"))) ||
+      text.includes("impastatrice") || text.includes("stendi-pasta") || text.includes("precottura") || text.includes("panificio industriale") ||
+      (text.includes("vendere a") && (text.includes("bar") || text.includes("ristoranti") || text.includes("pizzerie") || text.includes("supermercati"))) ||
+      (text.includes("vendita a") && (text.includes("bar") || text.includes("ristoranti") || text.includes("pizzerie") || text.includes("supermercati")))
+    ) {
+      sector = "food_production_b2b";
+    } else if (
       text.includes("ristor") || 
       text.includes("restaurant") || 
       text.includes("catering") || 
@@ -1214,7 +1259,9 @@ const LocalAgentSimulationEngine = {
 
     // Rileva target B2B / B2C
     let target = "B2C";
-    if (text.includes("b2b") || text.includes("aziende") || text.includes("professionisti") || text.includes("corporate") || text.includes("ristoratori") || text.includes("hotel") || text.includes("host") || text.includes("property manager")) {
+    if (sector === "food_production_b2b") {
+      target = "B2B"; // I laboratori di produzione vendono sempre a operatori commerciali
+    } else if (text.includes("b2b") || text.includes("aziende") || text.includes("professionisti") || text.includes("corporate") || text.includes("ristoratori") || text.includes("hotel") || text.includes("host") || text.includes("property manager") || text.includes("supermercati") || text.includes("ristoranti") || text.includes("pizzerie") || text.includes("bar e") || text.includes("e bar")) {
       target = "B2B";
     }
 
@@ -1488,6 +1535,38 @@ const LocalAgentSimulationEngine = {
           { item: "Costo Logistica e Spedizione (Fulfillment)", type: "OPEX", cost: `${shippingCost.toFixed(2)} € / ordine`, source: "Tariffa logistica e packaging di spedizione" }
         ];
       }
+    } else if (info.sector === "food_production_b2b") {
+      // CASO LABORATORIO PRODUZIONE PIZZA / FOOD MANUFACTURING B2B
+      // Prezzi all'ingrosso: base pizza tonda 30cm venduta a ~0.85-1.20€ al pezzo
+      // Volume minimo viabile: 500-1500 pezzi/settimana (2.000-6.000/mese)
+      priceVal = overrides.price !== undefined ? overrides.price : 1.05; // Prezzo medio vendita base precotta all'ingrosso (€/pezzo)
+      cogsVal = overrides.cogs !== undefined ? overrides.cogs : 0.35; // Food cost: farina + acqua + lievito + energia + packaging sottovuoto
+      
+      const labRentCost = overrides.rent !== undefined ? overrides.rent : 800.0; // Affitto laboratorio (min 40-60mq classe C)
+      const utilitiesCost = overrides.electricity !== undefined ? overrides.electricity : 350.0; // Energia (forno, cella) + acqua
+      const packagingCost = 180.0; // Film sottovuoto, etichette CE, cartoni
+      const adminAndCert = 250.0; // Commercialista, consulente HACCP, assicurazione RC
+      const deliveryCost = 200.0; // Carburante + manutenzione furgone refrigerato (stima)
+      
+      const machineryCapex = overrides.machineCost !== undefined ? overrides.machineCost : 18000; // Impastatrice a spirale 20kg + stendi-pasta + tunnel di precottura semi-pro
+      const labSetupCapex = 4500; // Cella di stazionamento/lievitazione, confezionatrice manuale sottovuoto, scaffalature, HACCP
+      const legalCapex = 1800; // Costituzione società, pratiche ASL (autorizzazione sanitaria), iscrizione Camera di Commercio
+      
+      capexVal = machineryCapex + labSetupCapex + legalCapex;
+      opexVal = labRentCost + utilitiesCost + packagingCost + adminAndCert + deliveryCost;
+      bepUnit = "Basi Pizza / Mese";
+      bepVal = Math.round(opexVal / (priceVal - cogsVal));
+      
+      rows = [
+        { item: "Macchinari di Produzione (Impastatrice spirale 20kg, Stendi-pasta professionale, Tunnel di precottura semi-industriale)", type: "CAPEX", cost: `${machineryCapex.toLocaleString("it-IT")}.00 €`, source: "Benchmark fornitori italiani: Mecnosud, WP Bakery, Fimar – usato certificato o nuovo entry-level" },
+        { item: "Setup Laboratorio (Cella lievitazione, Confezionatrice sottovuoto, Scaffalature inox HACCP, Impianto elettrico 380V)", type: "CAPEX", cost: `${labSetupCapex.toLocaleString("it-IT")}.00 €`, source: "Adeguamento locale e attrezzatura ausiliaria di laboratorio alimentare" },
+        { item: "Pratiche Legali e Sanitarie (Costituzione società, Autorizzazione ASL, Iscrizione REC, Piano HACCP certificato)", type: "CAPEX", cost: `${legalCapex.toLocaleString("it-IT")}.00 €`, source: "Studio CLO + tecnologo alimentare + CCIAA" },
+        { item: "Affitto Laboratorio Alimentare (min 40-60 mq, Classe C, uscita carico/scarico)", type: "OPEX", cost: `${labRentCost.toFixed(2)} € / mese`, source: "Benchmark affitti capannoni artigianali zona industriale Rimini (RN)" },
+        { item: "Utenze Produzione (Energia trifase forno/cella, Gas, Acqua industriale)", type: "OPEX", cost: `${utilitiesCost.toFixed(2)} € / mese`, source: "Stima consumi macchinari da specifiche tecniche (forno: ~12 kWh/h)" },
+        { item: "Packaging & Etichettatura CE (Film sottovuoto, Etichette nutrizionali, Cartoni consegna)", type: "OPEX", cost: `${packagingCost.toFixed(2)} € / mese`, source: "MOQ 5.000 buste sottovuoto/mese: ~0.036€/cad + etichette EU1169/2011" },
+        { item: "Amministrazione & Compliance (Commercialista, Tecnologo alimentare, RC Prodotto)", type: "OPEX", cost: `${adminAndCert.toFixed(2)} € / mese`, source: "Gestione contabile + rinnovo piano HACCP + polizza RC prodotto" },
+        { item: "Logistica & Distribuzione (Carburante furgone isotermico, Manutenzione, Bollo)", type: "OPEX", cost: `${deliveryCost.toFixed(2)} € / mese`, source: "Stima giro consegne settimanali entro 50km (provincia Rimini)" }
+      ];
     } else if (info.sector === "food_beverage") {
       // CASO FOOD & BEVERAGE NON-VENDING (Home Restaurant, Catering, ecc.)
       priceVal = overrides.price !== undefined ? overrides.price : 75.0; // Stima ricavo medio per ospite/evento
@@ -1564,6 +1643,9 @@ const LocalAgentSimulationEngine = {
     if (info.isVending && info.sector === "food_beverage") {
       targetVolumeNum = 600;
       targetVolumeUnit = "Pizze";
+    } else if (info.sector === "food_production_b2b") {
+      targetVolumeNum = 4000; // ~1000 basi/settimana (10 clienti B2B x 100 basi/cliente)
+      targetVolumeUnit = "Basi Pizza";
     } else if (info.sector === "saas" || info.sector === "mobile_app" || info.sector === "marketplace") {
       targetVolumeNum = 150;
       targetVolumeUnit = "Abbonati";
@@ -1637,6 +1719,7 @@ const LocalAgentSimulationEngine = {
 
     // Dettaglio settore per testi dinamici
     const isPizzaVending = info.isVending && info.sector === "food_beverage";
+    const isPizzaLabB2b = info.sector === "food_production_b2b";
 
     const overrides = (window.state && window.state.financialOverrides) || {};
     const selectedOption = info.financialOption || (info.hasLeasingOption ? "leasing" : "acquisto");
@@ -1649,6 +1732,340 @@ const LocalAgentSimulationEngine = {
     const toolsCost = overrides.electricity !== undefined ? overrides.electricity : (info.sector === "food_beverage" ? 300.0 : 35.0);
 
     const sect = LocalAgentSimulationEngine.sectorKeywords[info.sector] || LocalAgentSimulationEngine.sectorKeywords.general;
+
+    // 0. DATABASE DI ANALISI SPECIFICHE PER LABORATORIO PIZZA B2B (11 Agenti x 8 Fasi)
+    const pizzaLabB2bAnalyses = {
+      cmo: {
+        1: `- **Validazione Domanda B2B (Discovery)**: Il mercato target non è il consumatore finale ma l'operatore HoReCa. Si parte con un'analisi diretta: visita personale a 30 bar, pizzerie e locali a Rimini per presentare il campione della base precotta. L'obiettivo è raccogliere 5 lettere d'intento o ordini campione entro 30 giorni, prima di investire in macchinari definitivi.
+- **Posizionamento Preciso**: Non siamo un'alternativa al pane surgelato. Il posizionamento è: *"Basi artigianali fresche a km0, precotte e sottovuoto — la qualità del tuo impasto senza l'impasto"*. Questo risolve il problema reale del titolare di pizzeria/bar: qualità costante nei picchi stagionali senza dipendere da un pizzaiolo dedicato.`,
+        2: `- **Mappa Clienti Potenziali nel Raggio 30km**: Censimento di bar, pizzerie asporto, ristoranti con pizza, friggitorie e piccoli supermercati locali nella provincia di Rimini. Stima conservativa: 400-600 operatori. Target realistico iniziale: acquisire 15-25 clienti nel primo semestre con un ordine medio settimanale di 100-200 basi/cliente.
+- **Analisi Competitor Diretti**: I principali fornitori di basi precotte in Emilia-Romagna sono aziende industriali (es. Surgital, La Torrente). Il nostro vantaggio competitivo è la freschezza (basi sottovuoto fresche, non surgelate), la consegna diretta settimanale e la personalizzazione del formato (diametro, spessore, integrale).`,
+        3: `- **Go-To-Market B2B (Settimane 7-8)**: Non si lancia con una campagna Instagram. Si lancia con un kit campione fisico: una scatola con 5 basi in 2 formati + scheda tecnica HACCP + listino prezzi. Le prime 30 scatole vengono consegnate di persona. Il tasso di conversione atteso da campione a contratto di fornitura è del 20-30% (= 6-9 clienti sui 30 visitati).
+- **Materiale Commerciale**: Catalogo PDF a 4 pagine con: foto del prodotto, ingredienti, valori nutrizionali, listino all'ingrosso, minimi d'ordine e condizioni di consegna. Non serve un sito web sofisticato nella fase 1.`,
+        4: `- **Fidelizzazione Clienti B2B (Retention)**: La vendita B2B non è una transazione singola ma un contratto ricorrente. Si introduce il 'Contratto di Fornitura Mensile con sconto fedeltà': 5% di sconto sul listino per chi firma un ordine fisso settimanale di almeno 100 basi per 3 mesi. Questo garantisce un flusso di cassa prevedibile e riduce il tasso di abbandono (churn) al di sotto del 10% mensile.`,
+        5: `- **Superamento Obiezioni d'Acquisto**: Le 3 obiezioni più frequenti del buyer HoReCa sono: (1) *'Già ho un fornitore'* → risposta: offrire una settimana di prova gratuita affiancata al fornitore attuale. (2) *'Non è fresca come la mia'* → risposta: blind test fisico con il titolare. (3) *'Non ho spazio in frigo'* → risposta: consegna 2 volte a settimana in quantità minori.
+- **Referral B2B**: Ogni cliente soddisfatto che ci segnala un nuovo ristorante ottiene uno sconto del 10% su un ordine futuro. Il passaparola tra ristoratori è il canale più efficace ed economico nel settore HoReCa.`,
+        6: `- **Espansione Portfolio Prodotti**: Dopo 6 mesi di operatività, si introduce la linea 'premium': base con grano antico Senatore Cappelli, base integrale, base senza glutine (produzione separata per evitare contaminazione crociata). Questo consente di aumentare il prezzo medio del 20-30% e di differenziarsi dai fornitori industriali.`,
+        7: `- **Piano di Espansione Geografica (Macchia d'Olio)**: Dopo aver consolidato la base clienti locale (25-30 clienti fissi), si attiva un agente di commercio su provvigione (8-12% sul fatturato generato) per coprire le province di Pesaro-Urbino, Forlì-Cesena e Ancona. Il budget di lancio per il secondo mercato è autofinanziato dai margini del primo.`,
+        8: `- **Piano Marketing Consolidato B2B**: Il funnel principale è Campione Omaggio → Contratto Fornitura → Rinnovo + Upsell + Referral. I canali digitali (LinkedIn B2B, catalogo PDF) sono di supporto. L'agente di commercio diventa il vettore principale di espansione a partire dal mese 7.`
+      },
+      cfo: {
+        1: `- **Struttura dei Costi di Produzione (Food Cost)**: La base pizza tonda 30cm ha i seguenti costi variabili unitari:
+  - Farina tipo '0' (300g/base): **0.08€**
+  - Acqua, sale, lievito madre, olio: **0.03€**
+  - Energia (forno precottura ~12 kWh/h, ~3 min/base): **0.04€**
+  - Packaging (busta sottovuoto + etichetta CE): **0.07€**
+  - **Food Cost Totale: ~0.22-0.28€ per base**
+- **Prezzo di Vendita all'Ingrosso**: Listino B2B consigliato: 0.75-1.20€/base a seconda del formato e del volume d'ordine. Con 1.05€ di prezzo medio, il **margine lordo unitario è di ~0.77€ (73%)**.`,
+        2: `- **Analisi di Break-Even Point (BEP)**: OPEX mensile stimato: 1.780€ (affitto lab 800€ + utenze 350€ + packaging 180€ + admin/HACCP 250€ + distribuzione 200€).
+  - BEP: **1.780 / (1.05 - 0.28) = ~2.310 basi/mese** (= ~78 basi/giorno lavorativo, vendendo a 30 clienti che ordinano 77 basi/settimana ciascuno).
+  - **Questo BEP è raggiungibile già con 23 clienti che ordinano 100 basi/settimana**.`,
+        3: `- **CAPEX Iniziale Dettagliato**: Fabbisogno stimato: **24.300€** totali:
+  - Impastatrice a spirale 20kg (usata certificata): **5.500€** (alternativa: nuova Mecnosud: 8.000€)
+  - Stendi-pasta/arrotola-pasta professionale: **3.200€** (Imperia o Rondo semi-pro)
+  - Tunnel di precottura / forno a nastro semi-industriale: **7.500€** (Moretti Forni o usato)
+  - Cella di stazionamento/lievitazione a freddo: **1.500€**
+  - Confezionatrice sottovuoto manuale: **800€**
+  - Scaffalature inox, tavoli da lavoro, impianto elettrico 380V: **1.800€**
+  - Pratiche legali e sanitarie (ASL, HACCP, CCIAA): **1.800€**
+  - Scorta materie prime (3 settimane): **1.200€**`,
+        4: `- **Scenario Finanziario a 12 Mesi**:
+  - **Scenario Conservativo** (2.500 basi/mese, 25 clienti): Pareggio al mese 4. Utile netto mese 12: ~550€/mese.
+  - **Scenario Realistico** (4.000 basi/mese, 40 clienti): Pareggio al mese 3. Utile netto mese 12: ~1.300€/mese.
+  - **Scenario Ottimistico** (8.000 basi/mese, 80 clienti + 2 province): Utile netto mese 12: ~4.400€/mese. ROI sull'investimento iniziale: entro 14 mesi.`,
+        5: `- **Fiscalità e Struttura Societaria**: L'attività di produzione alimentare rientra nel codice Ateco **10.72.0 (Produzione di fette biscottate, biscotti e prodotti di pasticceria)**. Il regime fiscale consigliato in fase di avvio è il **forfettario** (con ricavi < 85.000€): imposta sostitutiva al 5% per i primi 5 anni, eliminando l'IVA e la contabilità ordinaria. Se il fatturato supera 85.000€, si passa a Srl con regime ordinario.`,
+        6: `- **Gestione del Capitale Circolante**: Il ciclo produzione-incasso B2B può avere un ritardo di 30-60 giorni (pagamento a 30 giorni dalla consegna è standard nel settore HoReCa). Si raccomanda di negoziare il pagamento a 15 giorni con i clienti iniziali e di mantenere una riserva di cassa pari a 2 mesi di OPEX (= ~3.600€) come buffer operativo.`,
+        7: `- **Pricing Dinamico per Volume**: Listino per fasce:
+  - < 200 basi/mese: **1.20€/cad** (premium)
+  - 200-500 basi/mese: **1.05€/cad** (standard)
+  - 500-1000 basi/mese: **0.90€/cad** (volume)
+  - > 1000 basi/mese: **0.80€/cad** (partnership strategica)
+  - Questo sistema incentiva l'aumento degli ordini e consolida i clienti chiave.`,
+        8: `- **Financial Executive Summary**: Investimento iniziale: ~24.300€. BEP: ~2.310 basi/mese (raggiungibile al mese 3-4). A regime (mese 12, scenario realistico): fatturato mensile ~4.200€, utile netto ~1.300€ (margine netto 31%). Payback sull'investimento iniziale in **14-18 mesi**. IRR a 36 mesi stimato al **28-35%**.`
+      },
+      cto: {
+        1: `- **Macchinari Essenziali MVP (Fase 1 — Budget Minimo)**:
+  1. **Impastatrice a spirale 20kg** (Mecnosud S20 o Fimar SP20): 8.000€ nuova / 4.500-5.500€ usata certificata CE. Capacità: 200-250 basi/giornata di 8 ore.
+  2. **Stendi-pasta manuale professionale** (Rondo Dough Boy o Imperia SF220): 3.200€. Per volumi > 500 basi/giorno si upgrada a laminatrice automatica.
+  3. **Tunnel di precottura a nastro** (Moretti Forni T64E o usato): 7.000-9.000€. Temperatura: 250-280°C, tempo di precottura: 3-4 minuti per parziale cottura (~70%).
+  4. **Confezionatrice sottovuoto** (Besser Vacuum o simile): 600-900€.
+- **Alternativa Budget Ridotto**: Si parte con un forno a deck professionale (2.000-3.000€) e si precuoce manualmente 80-100 basi/giornata per validare il mercato prima di acquistare il tunnel.`,
+        2: `- **Catena del Freddo e Shelf-Life**: Le basi precotte sottovuoto (70% cottura) hanno una shelf-life di:
+  - **In frigo (2-4°C)**: 10-14 giorni dalla produzione
+  - **In freezer (-18°C)**: 90-120 giorni (per clienti con spazio freezer)
+  - La conservazione in frigo è il formato premium (freschezza artigianale). La versione surgelata si introduce nella fase 2 per servire clienti più distanti o GDO regionale.`,
+        3: `- **Automazione della Tracciabilità (Regolamento CE 178/2002)**: Ogni lotto prodotto deve essere tracciabile fino alla materia prima. Sistema da implementare: foglio Excel strutturato → poi CRM produzione (es. FoodHero o Menus su Google Sheets con codice lotto). Ogni consegna ha un DDT (Documento di Trasporto) con numero lotto, data produzione, data di scadenza e destinatario.`,
+        4: `- **Sistema di Gestione Ordini B2B**: In fase 1, gli ordini vengono raccolti via WhatsApp Business (gratuito) con un listino in PDF condiviso. In fase 2 (>30 clienti), si integra un foglio Google condiviso con i clienti chiave per previsioni di ordine settimanale. Un sistema WMS completo è rinviato alla fase 3 (>100 clienti, 2+ province).`,
+        5: `- **Sicurezza Alimentare e Automazione Allerta**: Installazione di data-logger Bluetooth per il monitoraggio continuo della temperatura della cella refrigerata (0-4°C) con alert via app se la catena del freddo si spezza. Costo: 80-150€. Software: Testo Saveris o simile. Obbligatorio per la conformità HACCP e per la polizza RC prodotto.`,
+        6: `- **Allacciamento Elettrico**: La produzione alimentare richiede un allacciamento trifase (380V) da almeno 20 kW di potenza disponibile. Verifica preventiva con il proprietario del locale e l'ENEL. Costo allacciamento/adeguamento: 600-1.500€. Il consumo medio del tunnel di precottura è 12-15 kW/h.`,
+        7: `- **Roadmap Tecnologica**: Fase 1 (0-6 mesi): Produzione manuale assistita + WhatsApp + DDT cartacei. Fase 2 (6-18 mesi): Laminatrice automatica + CRM ordini digitale + furgone isotermico. Fase 3 (18-36 mesi): Linea di produzione semi-automatica + WMS + espansione geografica multi-provincia.`,
+        8: `- **Tech Stack Produttivo**: Stack confermato — Impastatrice a spirale + tunnel precottura + cella freddo + confezionatrice sottovuoto. Tracciabilità lotti attiva. Data-logger temperatura installato. WhatsApp Business per raccolta ordini. Sistema pronto per operatività a pieno regime.`
+      },
+      coo: {
+        1: `- **Turno di Produzione Ottimale**: Con i macchinari MVP, la produzione quotidiana ottimale è organizzata in **1 turno da 8 ore**:
+  - 07:00-09:00: Preparazione impasti (impastatrice), farina pesata, attivazione lievito.
+  - 09:00-12:00: Stesura basi con stendi-pasta e precottura nel tunnel.
+  - 12:00-13:30: Confezionamento sottovuoto, etichettatura CE e lotto.
+  - 13:30-15:00: Consegne locali (giro settimanale mercoledì + venerdì) o caricamento celle.
+  - 15:00-16:00: Pulizia e sanificazione HACCP dell'area di produzione.
+- **Capacità Produttiva Iniziale**: 150-200 basi/giorno con 1 operatore. Target mese 6: 300-400 basi/giorno con 1 aiutante part-time (800-1.000€/mese).`,
+        2: `- **Gestione Scorte Materie Prime**: Stoccaggio settimanale di farina in silo o sacchi da 25kg (max 200kg in magazzino), acqua di rete, lievito madre (gestito artigianalmente o in polvere disidratata) e olio EVO. Il magazzino deve essere separato dall'area di produzione per evitare contaminazioni. Ordine fornitore farina: 2x/settimana, con fornitore locale del mulino.`,
+        3: `- **SOP Igiene e HACCP**: Procedure operative obbligatorie:
+  1. Pulizia e sanificazione di tutte le superfici di contatto con alcool alimentare 70% prima e dopo ogni turno.
+  2. Controllo temperatura cella refrigerata: 3 registrazioni al giorno (06:00, 12:00, 18:00) sul registro HACCP cartaceo (obbligatorio per l'ASL).
+  3. Test organolettico su 2 basi campione per lotto (verifica consistenza, colore e assenza corpi estranei).
+  4. Rotazione FIFO obbligatoria (First In, First Out) nel frigo di stazionamento.`,
+        4: `- **Logistica e Giro di Consegna**: Il giro settimanale di consegna ottimale per la provincia di Rimini è:
+  - **Mercoledì**: Zona nord (Misano, Riccione, Cattolica)
+  - **Venerdì**: Zona centro-sud (Rimini centro, Bellaria, San Mauro)
+  - Con un furgone isotermico (leasing 400-600€/mese o furgone di proprietà usato 8.000-12.000€) si coprono 15-25 clienti per giro. L'alternativa al furgone proprio nelle prime settimane è un furgone a noleggio giornaliero (70-90€/giorno).`,
+        5: `- **Gestione Scarti e Resa**: Tasso di scarto iniziale stimato: 5-8% della produzione (basi deformate, prodotti non conformi al controllo visivo). Obiettivo: < 3% a regime con esperienza operativa. Gli scarti vengono ceduti a prezzo di costo al personale o smaltiti con tracciabilità come rifiuto alimentare non commercializzato.`,
+        6: `- **Standardizzazione Operativa per la Scalabilità**: Creazione del Manuale Operativo di Produzione (MOP): ricette codificate con grammature precise, fotografie dei passaggi critici, checklist di controllo qualità per ogni lotto, istruzioni di manutenzione di base dei macchinari. Questo consente l'onboarding rapido di un operatore aggiuntivo senza dipendere dal know-how esclusivo del fondatore.`,
+        7: `- **KPI Operativi da Monitorare Settimanalmente**:
+  - Basi prodotte vs. basi consegnate (tasso di utilizzo)
+  - Tasso di scarto settimanale (%)
+  - Costo materie prime per lotto (food cost reale vs. stimato)
+  - Numero consegne vs. ordini ricevuti (on-time delivery rate: obiettivo >98%)`,
+        8: `- **Operations Manual**: Turno di produzione standardizzato, SOP HACCP approvato e firmato, giro consegne ottimizzato, registro scarti attivo. La struttura operativa è pronta per l'inserimento del primo operatore aggiuntivo part-time.`
+      },
+      clo: {
+        1: `- **Struttura Societaria Consigliata**: In fase di avvio con budget limitato, si raccomanda la **ditta individuale** con codice Ateco **10.72.0** (Produzione di fette biscottate, biscotti, prodotti di pasticceria conservati). Costo di apertura: <200€ (online tramite Comunicazione Unica CCIAA). Vantaggio: burocrazia minima e regime forfettario disponibile.
+- **Alternativa Srl**: Si costituisce la Srl solo se il fatturato supera 85.000€/anno o se si vuole separare il patrimonio personale da quello aziendale fin dall'inizio. Costo costituzione: ~2.000-2.500€ (notaio + CCIAA).`,
+        2: `- **Autorizzazione Sanitaria Obbligatoria (ASL)**: Il laboratorio di produzione alimentare deve ottenere:
+  1. **Notifica Sanitaria Obbligatoria** al Dipartimento di Prevenzione ASL competente (Rimini) tramite SCIA sanitaria.
+  2. **Iscrizione al Registro delle Imprese Alimentari** (RNIP) — obbligatoria per la vendita B2B.
+  3. **Piano HACCP** redatto da un tecnologo alimentare abilitato (costo: 600-1.200€).
+  4. **Requisiti strutturali del laboratorio**: pavimenti lavabili, pareti piastrellate fino a 2m, separazione zona sporca/pulita, spogliatoio con armadietti, bagno ad uso esclusivo del personale.`,
+        3: `- **Contratti di Fornitura B2B**: Ogni cliente deve firmare un **Contratto di Fornitura Quadro** che include:
+  - Listino prezzi e fasce volume concordate
+  - Termini di pagamento (bonifico a 15 o 30 giorni)
+  - Condizioni di resa (consegna franco magazzino cliente)
+  - Clausola di responsabilità per la catena del freddo post-consegna
+  - Procedura di reclamo e sostituzione merce difettosa
+- Il modello base del contratto (predisposto da un legale) ha un costo una-tantum di 500-800€ e viene poi replicato per tutti i clienti.`,
+        4: `- **Etichettatura CE Obbligatoria (Reg. UE 1169/2011)**: Ogni confezione di basi pizza deve riportare:
+  - Denominazione del prodotto ('Base pizza precotta parzialmente, sottovuoto')
+  - Elenco ingredienti in ordine decrescente di peso
+  - Allergeni evidenziati in grassetto (grano/glutine)
+  - Valori nutrizionali per 100g
+  - Peso netto, codice lotto, data di scadenza ('da consumarsi entro il...')
+  - Nome e indirizzo del produttore/responsabile
+  - Indicazioni di conservazione ('conservare a 2-4°C')
+- Costo di progettazione etichetta conforme: 300-500€ (da un consulente in etichettatura alimentare o studio grafico specializzato).`,
+        5: `- **Polizza RC Prodotto**: Obbligatoria per qualsiasi attività di produzione alimentare che vende a terzi. Copre i danni causati da difetti del prodotto (contaminazione, corpo estraneo, allergia non dichiarata). Costo annuo: **300-600€** (Allianz, AXA o broker specializzato nel settore food). Il certificato è richiesto dai clienti della GDO per l'omologazione come fornitore.`,
+        6: `- **Marchio e Proprietà Intellettuale**: Registrazione del marchio del laboratorio presso l'UIBM (Ufficio Italiano Brevetti e Marchi). Costo: **196€** per una classe di prodotto, **686€** per tutte le classi. Il marchio registrato protegge il nome commerciale a livello nazionale e consente la tutela legale contro imitatori.`,
+        7: `- **Fiscalità IVA B2B**: La vendita di prodotti alimentari di base (pane, pizza non pronta) è soggetta ad **IVA al 4%** (aliquota ridotta per prodotti alimentari di prima necessità). Verificare con il commercialista se le 'basi pizza precotte' rientrano nell'aliquota 4% o 10% in base alla classificazione doganale specifica.`,
+        8: `- **Dossier Compliance Completo**: SCIA sanitaria depositata, Piano HACCP redatto e approvato, contratto di fornitura tipo pronto, etichetta CE validata, polizza RC prodotto attiva, marchio registrato (o in fase di registrazione). Il laboratorio è legalmente operativo e pronto per la prima ispezione ASL.`
+      },
+      cco: {
+        1: `- **Brand Identity B2B Professionale**: Il brand del laboratorio deve ispirare fiducia e professionalità agli occhi di un responsabile acquisti di ristorante. Il naming deve essere memorabile e evocare la qualità artigianale italiana.
+- **Naming Consigliato**: *'BaseCraft®'*, *'ArtPizza Lab®'*, *'Le Basi di Rimini®'*. Quest'ultimo sfrutta la forza geografica della destinazione pizza più famosa d'Italia (la Riviera Romagnola).
+- **Visual Identity**: Logo pulito con segno grafico che richiama l'impasto steso a mano. Palette: bianco-crema, terra di Siena, bordeaux. Font: Playfair Display per il logotipo + Inter per i testi. Da evitare: verde/rosso da pizzeria tipica.`,
+        2: `- **Catalogo Prodotti B2B (Strumento di Vendita Principale)**: Il catalogo PDF è il biglietto da visita principale per il canale B2B. Deve contenere:
+  - Foto professionali del prodotto (su sfondo bianco + in uso in una cucina professionale)
+  - Scheda tecnica per ogni formato (diametro, peso, spessore, ingredienti, shelf-life, conservazione)
+  - Listino prezzi per fasce di volume
+  - Certificazioni (HACCP, RC prodotto)
+  - Referenze clienti (dopo il mese 3)
+  - Contatti diretti dell'agente commerciale
+- Costo realizzazione: 500-1.000€ (fotografo cibo + grafico).`,
+        3: `- **Packaging B2B Funzionale e Comunicativo**: Il packaging deve proteggere il prodotto e comunicare la qualità al momento dell'apertura della scatola in cucina. Elementi chiave:
+  - Busta sottovuoto trasparente (il cuoco vede la qualità senza aprire)
+  - Etichetta con QR code che rimanda alla scheda HACCP e alla ricetta consigliata
+  - Cartone da 10 o 20 basi con maniglia e grafica del brand
+  - Timbro 'Prodotto Artigianalmente a Rimini' per rafforzare l'origine geografica.`,
+        4: `- **Presenza Digitale Minima per la Credibilità B2B**: Un buyer prima di firmare un contratto 'googla' il fornitore. È sufficiente:
+  - Profilo **LinkedIn aziendale** aggiornato con foto del laboratorio e del processo produttivo
+  - **Sito web one-page** (Carrd.co: 19€/anno) con: mission, prodotti, certificazioni, contatti e form richiesta campione
+  - **Google Business Profile** con foto del laboratorio, orari e categoria 'Produzione Alimentare'
+  - **WhatsApp Business** per la comunicazione rapida con i clienti`,
+        5: `- **Storytelling del Prodotto (Artigianalità vs. Industriale)**: La narrativa vincente è: *'Le grandi aziende ti danno una base congelata che sa di cartone. Noi ti consegniamo ogni settimana la stessa base fresca che farebbe il tuo pizzaiolo — ma senza lo stress e il costo di farlo ogni giorno'*. Questo messaggio va ripetuto in tutte le comunicazioni: catalogo, LinkedIn, email, WhatsApp.`,
+        6: `- **Presenza alle Fiere di Settore**: Partecipazione come **espositore** (non visitatore) al **SIGEP di Rimini** (Salone del Gelato, Pasticceria e Panificazione) — gennaio. Stand base: 3.500-6.000€. ROI: acquisizione di 10-20 potenziali clienti qualificati (buyer da tutta Italia e dall'estero) in 4 giorni. Alternativa a budget ridotto: partecipare come visitatore il primo anno per fare networking.`,
+        7: `- **Reputazione e Referenze**: Dopo i primi 6 mesi, raccogliere 3-5 testimonianze video di 60 secondi dai clienti più soddisfatti (con il loro consenso). *'Da quando uso le basi di [Brand], ho ridotto i tempi di preparazione del 40% e i clienti non notano la differenza'*. Queste testimonianze vengono condivise su LinkedIn e nel catalogo PDF e valgono più di qualsiasi campagna pubblicitaria.`,
+        8: `- **Brand Guidelines B2B**: Identità visiva definita, catalogo PDF stampato e digitale pronto, packaging B2B conforme CE, profilo LinkedIn aziendale attivo, sito one-page pubblicato. Il brand è pronto per la presentazione a buyer professionali e alle prime fiere di settore.`
+      },
+      cso: {
+        1: `- **Customer Success B2B (Differente dal B2C)**: Nel mercato B2B il 'servizio clienti' si chiama Customer Success: l'obiettivo non è risolvere reclami ma garantire che il cliente non abbia mai un motivo per smettere di ordinarti. Le 3 metriche chiave: (1) On-time delivery rate (>98%), (2) Tasso di resa/sostituzione merce difettosa (<1%), (3) Churn mensile clienti (<5%).`,
+        2: `- **Onboarding del Nuovo Cliente**: Il primo ordine è il momento più critico. Protocollo:
+  1. Consegna personale del primo ordine con una dimostrazione pratica di come completare la cottura e usare al meglio la base.
+  2. Invio di una scheda tecnica PDF via WhatsApp con le istruzioni di cottura consigliate per 5 tipi di forno (a legna, a gas, elettrico, combinato).
+  3. Follow-up telefonico 48 ore dopo la prima consegna per raccogliere feedback e confermare il prossimo ordine.`,
+        3: `- **Gestione dei Reclami**: SLA (Service Level Agreement) per i clienti B2B:
+  - Risposta al reclamo: **entro 2 ore** (WhatsApp)
+  - Sostituzione merce difettosa: **alla consegna successiva** (gratuitamente)
+  - Rimborso immediato: **entro 24 ore** se la colpa è del produttore (catena del freddo, corpo estraneo)
+  - Ogni reclamo viene registrato nel log HACCP per tracciabilità e miglioramento continuo.`,
+        4: `- **Programma di Sviluppo Clienti (Upsell e Cross-sell)**: Dopo 2 mesi di fornitura regolare:
+  - Proporre il formato teglia 40x60cm (per bar e rosticcerie con forno a teglia)
+  - Proporre la base integrale o con cereali antichi (premium +25% di prezzo)
+  - Proporre il kit 'pronto delivery': base + sacchetto per la consegna a domicilio brandizzato con il logo del ristorante cliente (servizio white-label)`,
+        5: `- **Net Promoter Score (NPS) B2B**: Ogni trimestre, inviare a tutti i clienti un sondaggio in 1 domanda via WhatsApp: *'Da 0 a 10, quanto consiglieresti le nostre basi a un altro ristoratore?'*. L'obiettivo è un NPS > 50. Chi risponde 9-10 viene contattato personalmente per chiedergli una referenza nominativa.`,
+        6: `- **KPI Soddisfazione Cliente**: Monitorare mensilmente:
+  - % clienti che hanno aumentato il volume d'ordine nel mese (indicatore di soddisfazione)
+  - % clienti che hanno ridotto il volume (early warning di abbandono → intervento proattivo)
+  - Numero reclami per lotto prodotto`,
+        7: `- **Fidelizzazione a Lungo Termine**: Introduzione del programma 'Cliente Partner': i 5 clienti con i maggiori volumi mensili ottengono consegna prioritaria, prezzo bloccato per 6 mesi, accesso in anteprima ai nuovi formati e al kit di comunicazione con il logo del laboratorio (valorizzano il fatto di 'usare basi artigianali di qualità').`,
+        8: `- **Customer Success Blueprint**: Onboarding standardizzato, SLA reclami definito, NPS trimestrale attivo, programma Cliente Partner lanciato. Churn target < 5% mensile confermato dalle prime metriche operative.`
+      },
+      cpo: {
+        1: `- **Product Definition MVP**: Il prodotto MVP (Minimum Viable Product) da validare sul mercato è:
+  - **Base pizza tonda 30cm, precotta (70%), sottovuoto, fresca (non surgelata), shelf-life 12 giorni in frigo**
+  - Ingredienti: farina tipo '0' (W280-300), acqua, lievito madre liquido, sale marino, olio EVO 1%
+  - Confezionamento: sacchetto sottovuoto + etichetta CE + cartone da 10 unità
+  - Questa è l'unica SKU da produrre e vendere nei primi 3 mesi. Un solo prodotto, perfetto.`,
+        2: `- **Roadmap di Prodotto**: 
+  - **Mese 1-3**: SKU 1 — Base tonda 30cm precotta (MVP)
+  - **Mese 4-6**: SKU 2 — Base tonda 33cm (formato grande per pizzerie)
+  - **Mese 7-9**: SKU 3 — Base rettangolare teglia 30x40cm (per bar e rosticcerie)
+  - **Mese 10-12**: SKU 4 — Base integrale o grano antico (linea premium +25% prezzo)
+  - **Anno 2**: SKU 5 — Base senza glutine (laboratorio separato o linea dedicata)
+  - **Anno 3**: SKU 6 — Base surgelata (per clienti GDO regionale e distribuzione nazionale)`,
+        3: `- **Standard di Qualità del Prodotto**: I parametri di qualità da monitorare per ogni lotto:
+  - Idratazione dell'impasto: **65±2%** (garantisce consistenza e croccantezza post-cottura)
+  - Peso della base cruda: **200g ±5g** per il formato 30cm
+  - Grado di precottura: colore dorato uniforme, bordo leggermente rigonfio, centro morbido al tatto
+  - Temperatura al cuore post-precottura: **>72°C** (requisito microbiologico HACCP)
+  - Assenza di bolle o buchi nel sottovuoto (verifica visiva al 100% dei pezzi confezionati)`,
+        4: `- **Gestione della Ricetta e del Know-How**: La ricetta dell'impasto è il principale asset intellettuale del laboratorio. Va documentata con precisione assoluta (grammature in grammi, non in cucchiai) e conservata in un documento riservato. Si consiglia di introdurre una piccola variazione differenziante rispetto agli impasti standard (es. percentuale di lievito madre liquido, aggiunta di malto d'orzo, idratazione specifica) per rendere il prodotto difficilmente replicabile da un competitor.`,
+        5: `- **Test di Shelf-Life e Stabilità**: Prima della commercializzazione definitiva, produrre 3 lotti campione e testare la conservazione ogni 2 giorni (aspetto visivo, test organolettico, pH, Aw) fino a 14 giorni. Documentare i risultati. Questo test è la base per definire la data di scadenza ufficiale sull'etichetta e per eventuali analisi microbiologiche di laboratorio accreditato (obbligatorie per la vendita alla GDO).`,
+        6: `- **Innovation Pipeline**: Dopo i primi 6 mesi di operatività, aprire un 'tavolo di co-sviluppo' con i 3 clienti principali: *'Cosa ti manca? Quale formato ti sarebbe utile? Hai provato a fare la pizza in teglia con la nostra base? Come si comporta nel tuo forno?'*. Il feedback diretto dei clienti B2B è la fonte più efficace di innovazione di prodotto nel settore alimentare.`,
+        7: `- **Certificazioni Aggiuntive per la GDO (Fase 2)**: Per entrare nella Grande Distribuzione Organizzata (supermercati di catena come Conad, Coop, Esselunga) è richiesta la certificazione **IFS Food o BRC Food** (standard internazionali di sicurezza alimentare). Il costo di certificazione è di 3.000-6.000€. È un obiettivo da pianificare per l'anno 2, non per la fase di avvio.`,
+        8: `- **Product Specifications Complete**: Ricetta codificata con grammature precise, parametri di qualità definiti per ogni SKU, roadmap di prodotto a 24 mesi approvata, test di shelf-life completati e documentati. Il prodotto MVP è pronto per la commercializzazione.`
+      },
+      sourcing: {
+        1: `- **Fornitori Materie Prime (Approvvigionamento Locale a km0)**:
+  - **Farina**: Mulino Spadoni (Ravenna) o Molino Grassi (Parma) — forniture in sacchi da 25kg. Costo: 0.45-0.65€/kg per farina tipo '0' W280. Ordine minimo: 200-500kg/settimana. Negoziare il prezzo bloccato per 6 mesi.
+  - **Lievito Madre Liquido**: Produzione in proprio (a costo di acqua + farina) o acquisto da fornitore specializzato (Lesaffre, Puratos). Costo: 1-2€/kg.
+  - **Sale, Olio EVO**: Distributore alimentare locale (Rimini/Forlì). Costo marginale.
+  - **Packaging (Film Sottovuoto + Etichette + Cartoni)**: Linpac Packaging, Sealed Air o Cryovac. MOQ 5.000 buste: ~0.036€/cad. Cartoni da 10 unità: ~0.25€/cad.`,
+        2: `- **Scouting Laboratorio in Affitto**: Il laboratorio alimentare può essere affittato (invece di acquistato o allestito da zero) in molte città italiane — laboratori già autorizzati con macchinari inclusi (kitchen rental). A Rimini e provincia, verificare:
+  - Incubatori alimentari del Comune di Rimini o CCIAA
+  - Laboratori di panifici esistenti disponibili per affitto orario nelle ore serali/notturne
+  - Consorzi artigiani locali (CNA Rimini, Confartigianato Rimini)
+  - **Vantaggio**: Avvio immediato senza CAPEX hardware, con HACCP già approvato. Costo: 15-30€/ora. Ideale per validare il mercato prima di investire in macchinari propri.`,
+        3: `- **Fornitori di Backup**: Identificare almeno 2 fornitori alternativi per ogni materia prima critica:
+  - Farina di backup: Mulino di Pesaro o fornitore di ingrosso alimentare locale
+  - Packaging di backup: Fornitore locale di imballaggi alimentari
+  - Stoccaggio di emergenza: Accordo con un secondo laboratorio o panificio locale per produzione di riserva in caso di guasto macchinari propri`,
+        4: `- **Negoziazione Forniture**: Dopo 6 mesi di produzione stabile, richiedere ai fornitori principali:
+  - Prezzo bloccato sulla farina per 12 mesi (protegge dal rischio di inflazione delle materie prime)
+  - Sconto volume del 5-10% al superamento di 500kg/settimana di farina acquistata
+  - Termini di pagamento a 30 giorni (migliora il ciclo di cassa)`,
+        5: `- **Approvvigionamento Macchinari Usati**: Il mercato italiano di macchinari da panificio usati è molto attivo. Fonti:
+  - **Machineseeker.it** e **Usedmachines.it**: impastatrici a spirale usate certificate CE da 2.000-5.000€
+  - **Aste giudiziarie** di panifici e pizzerie in liquidazione (curatori fallimentari — prezzi 30-50% sotto il mercato)
+  - **Rivenditori specializzati** (es. Attrezzature Ristorazione Rimini) con garanzia di 6-12 mesi sul funzionamento`,
+        6: `- **Gestione Scorte Ottimale**: Mantenere una scorta di sicurezza equivalente a 2 settimane di produzione:
+  - Farina: 400kg (2 settimane x 200kg/settimana)
+  - Packaging: 10.000 buste sottovuoto (2 settimane x 5.000 buste/settimana)
+  - Cartoni: 500 cartoni da 10 unità
+  - Scorta di emergenza (congelatore -18°C per cliente con surgelato): 500 basi per urgenze`,
+        7: `- **Accordi con Fornitori Certificati ISO**: Per accedere alla GDO (anno 2+), i fornitori di materie prime devono essere certificati ISO 22000 o BRC. Verificare in anticipo le certificazioni dei mulini selezionati per evitare di dover cambiare fornitore quando si cerca l'omologazione GDO.`,
+        8: `- **Supply Chain Completa**: Fornitore di farina contrattualizzato con prezzo bloccato 6 mesi, fornitore packaging attivo con MOQ concordato, accordo per laboratorio alternativo di emergenza, magazzino scorte sicurezza di 2 settimane disponibile. La catena di approvvigionamento è robusta e pronta per scalare.`
+      },
+      sales: {
+        1: `- **Strategia di Vendita B2B Diretta (Porta a Porta HoReCa)**: Il metodo più efficace per acquisire i primi 10 clienti è la **visita commerciale diretta** con campione omaggio. Non serve un commerciale esterno: il fondatore stesso fa le prime 30 visite. Approccio: presentarsi di persona la mattina (07:30-09:30) quando il titolare di bar/pizzeria è operativo ma non ancora in piena attività.
+- **Script di Presentazione (30 secondi)**: *'Buongiorno, sono [Nome] del Laboratorio [Brand] di Rimini. Produciamo basi pizza artigianali precotte fresche e le consegniamo ogni settimana. Le ho portato 5 basi campione gratis: provi a cuocerle nel suo forno e se le piacciono ne parliamo. Posso lasciarle il listino prezzi?'*`,
+        2: `- **Pipeline di Vendita B2B**: Struttura della pipeline con CRM base (foglio Google):
+  - **Colonna A**: Lead (bar/pizzerie visitati)
+  - **Colonna B**: Campione consegnato (data)
+  - **Colonna C**: Follow-up (chiamata 48h dopo la consegna)
+  - **Colonna D**: Proposta contratto (data invio)
+  - **Colonna E**: Contratto firmato (cliente attivo)
+  - **Colonna F**: Volume ordine settimanale concordato
+  - Target mese 1: 30 lead → 5 contratti. Target mese 3: 100 lead → 20 contratti.`,
+        3: `- **Proposta Commerciale Vincente**: L'offerta di lancio per i primi 10 clienti:
+  - Primo ordine: **sconto 20%** sul listino standard
+  - Nessun minimo d'ordine nei primi 2 mesi (per abbassare la barriera all'ingresso)
+  - Consegna il giorno e orario preferito dal cliente (flessibilità operativa vs. competitor industriali che consegnano con orari fissi)
+  - Termini di pagamento: bonifico a 15 giorni (nessun pagamento in anticipo per ridurre il rischio percepito)`,
+        4: `- **Espansione Canale Distributivo (Mese 6+)**: Dopo aver consolidato 15-20 clienti diretti, attivare un accordo con un **grossista alimentare locale** (Cash & Carry o distributore HoReCa provinciale) per far inserire le basi nel loro catalogo. Il grossista compra a prezzo di ingrosso maggiorato (-30% vs. listino diretto) e si occupa della distribuzione capillare. Questo permette di raggiungere 50-100 clienti aggiuntivi senza aumentare i costi di consegna propri.`,
+        5: `- **Espansione Geografica con Agente di Commercio**: Per le province limitrofe (Pesaro-Urbino, Forlì-Cesena), si ingaggia un agente di commercio plurimandatario già attivo nel settore alimentare/HoReCa. Provvigione: **8-12% sul fatturato generato**. Il rischio è zero (si paga solo sui risultati). L'agente porta già una rete di clienti fidelizzati con cui ha un rapporto di fiducia.`,
+        6: `- **Listino Prezzi e Margini per Canale**:
+  - **Vendita diretta al ristorante/bar**: 1.05€/base → margine 73%
+  - **Vendita tramite grossista/distributore**: 0.70€/base (-33% sconto trade) → margine 40%
+  - **Vendita alla GDO (anno 2+)**: 0.55-0.65€/base (negoziazione con buyer GDO) → margine 20-30%
+  - La vendita diretta rimane la più redditizia e deve rimanere il canale principale nell'anno 1.`,
+        7: `- **Obiettivi di Vendita Mensili**:
+  - Mese 1: 5 clienti attivi, 500 basi/mese → fatturato ~525€
+  - Mese 3: 15 clienti, 2.000 basi/mese → fatturato ~2.100€ (BEP raggiunto)
+  - Mese 6: 25 clienti, 4.000 basi/mese → fatturato ~4.200€ → utile netto ~1.300€
+  - Mese 12: 40 clienti + grossista, 8.000 basi/mese → fatturato ~7.500€ → utile netto ~3.700€`,
+        8: `- **Sales Operations Consolidate**: Pipeline B2B attiva e aggiornata settimanalmente, contratti di fornitura firmati con 20+ clienti, agente di commercio ingaggiato per la prima provincia aggiuntiva, accordo grossista in negoziazione. Il canale di vendita diretto è il cuore del business e genera già il 90% del fatturato.`
+      },
+      capital: {
+        1: `- **Fabbisogno di Capitale Iniziale**: L'investimento totale stimato per avviare il laboratorio è **24.300€** (vedi dettaglio CFO). Percorsi di finanziamento disponibili:
+  1. **Autofinanziamento**: Se si dispone del capitale proprio, è il percorso più veloce e privo di costi finanziari.
+  2. **Microcredito**: Importo fino a 40.000€ senza garanzie reali, tramite Ente Nazionale per il Microcredito o banche aderenti. Tasso: 5-7%. Durata: 60 mesi.
+  3. **Finanza Agevolata Regionale (Emilia-Romagna)**: La Regione Emilia-Romagna offre contributi a fondo perduto fino al 40% dell'investimento per start-up artigianali alimentari tramite bandi POR-FESR. Verificare l'apertura del bando più recente su **emiliaromagnafiere.com** o tramite CNA/Confartigianato Rimini.`,
+        2: `- **Bandi e Agevolazioni Specifici per la Produzione Alimentare**:
+  - **Bando ISMEA 'Più Impresa'**: Finanziamento agevolato fino a 1.500.000€ per giovani imprenditori agricoli e agroalimentari (tasso zero o agevolato). Richiede business plan dettagliato.
+  - **Nuova Sabatini (MISE)**: Contributo in conto interessi per l'acquisto di macchinari e impianti. Accesso tramite banca convenzionata. Il finanziamento copre il 100% del valore dei macchinari (impastatrice, tunnel, ecc.).
+  - **Fondo di Garanzia per le PMI (MCC)**: Garanzia pubblica fino all'80% del finanziamento bancario, che facilita l'accesso al credito senza garanzie personali aggiuntive.`,
+        3: `- **Piano di Reinvestimento degli Utili**: L'utile generato nei primi 12 mesi viene destinato al 100% alla crescita:
+  - **Mese 6-9**: Acquisto furgone isotermico usato (8.000-12.000€) per eliminare il costo del noleggio giornaliero.
+  - **Mese 10-12**: Upgrade impastatrice o acquisto laminatrice automatica per aumentare la capacità produttiva (da 200 a 500 basi/giorno).
+  - **Anno 2**: Apertura secondo turno produttivo con 1 operatore part-time per raddoppiare la capacità senza aumentare il capex.`,
+        4: `- **Pitch Deck per Banche e Investitori**: Se si ricorre a finanziamento bancario o a un socio investitore, le metriche chiave da presentare sono:
+  - TAM/SAM/SOM del mercato HoReCa in Emilia-Romagna
+  - BEP: 2.310 basi/mese (raggiungibile al mese 3-4)
+  - Margine lordo: 73% (confronto: industria alimentare media: 25-35%)
+  - Payback sull'investimento: 14-18 mesi
+  - Scalabilità geografica: replicabile in ogni provincia con un agente + 1 turno di produzione aggiuntivo`,
+        5: `- **Struttura del Cap Table (Se Si Accettano Soci)**: Se si ammette un socio investitore per coprire il CAPEX iniziale:
+  - Fondatore operativo: 70% (apporto di know-how, gestione e lavoro)
+  - Socio investitore: 30% (apporto di capitale: 24.300€)
+  - **Vesting**: 36 mesi sul 30% del socio operativo per vincolare la permanenza
+  - **Dividend policy**: Distribuzione degli utili al 50% reinvestiti + 50% distribuiti dopo il mese 18`,
+        6: `- **Piano Finanziario a 36 Mesi**:
+  - **Anno 1**: Fatturato 35.000€, utile netto 8.000€, ROI 33%
+  - **Anno 2** (+ 2a provincia + furgone): Fatturato 85.000€, utile netto 22.000€
+  - **Anno 3** (+ 2 agenti + GDO): Fatturato 200.000€, utile netto 45.000€
+  - Questi numeri sono raggiungibili senza ulteriori investimenti di capitale significativi oltre l'anno 1, grazie all'alta marginalità del prodotto e alla scalabilità del modello di distribuzione.`,
+        7: `- **Valutazione dell'Azienda (Per Futuri Round di Investimento)**: Dopo 24 mesi di operatività con fatturato stabile di 85.000€/anno, il laboratorio ha un valore di mercato stimato di **170.000-255.000€** (multiplo EBITDA di 4-6x, tipico del settore food manufacturing artigianale). Un potenziale acquirente strategico (es. distributore alimentare regionale o fondo di investimento nel food) potrebbe valutare un'acquisizione parziale o totale.`,
+        8: `- **Capital Plan Completo**: Percorso di finanziamento definito (autofinanziamento + Nuova Sabatini per macchinari), bandi regionali monitorati, piano di reinvestimento degli utili definito, pitch deck per investitori pronto. La struttura finanziaria è solida e supporta la crescita fino al traguardo del fatturato da 200.000€/anno al mese 36.`
+      },
+      designer: {
+        1: `- **Identità Visiva del Laboratorio B2B**: Il design deve comunicare **professionalità, igiene e artigianalità** — non una pizzeria. Il buyer B2B decide di fronte a un catalogo e a un campione del prodotto, non a un'insegna di strada.
+- **Direzione Artistica**: Palette cromatica: bianco puro + terra di Siena + bordeaux scuro. Evitare il rosso-verde da pizzeria tradizionale. Font: Playfair Display (logotipo) + Inter (catalogo e etichette). Fotografia del prodotto: stile editoriale food su sfondo bianco, con textures di marmo e farina — trasmette qualità premium.`,
+        2: `- **Design del Catalogo Prodotti (Asset Commerciale Principale)**: Il catalogo B2B è il principale strumento di vendita. Struttura:
+  - **Copertina**: Foto hero del prodotto sul tavolo di una cucina professionale
+  - **Pagina 2**: Presentazione del laboratorio e della filosofia produttiva
+  - **Pagine 3-6**: Scheda tecnica per ogni SKU (foto, dimensioni, ingredienti, shelf-life, conservazione, utilizzo consigliato)
+  - **Pagina 7**: Listino prezzi per fasce di volume
+  - **Pagina 8**: Referenze clienti + certificazioni + contatti
+- Formato: A4 orizzontale, stampa offset 4 colori su carta patinata opaca 170g.`,
+        3: `- **Design dell'Etichetta del Prodotto (Obbligatoria CE)**: L'etichetta deve rispettare il Regolamento UE 1169/2011 E essere visivamente attraente. Layout:
+  - 70% superficie: Nome del prodotto, marchio del laboratorio e foto del prodotto finito (pizza completata con condimento, non la base cruda)
+  - 30% superficie: Tabella nutrizionale, ingredienti, allergeni, lotto, scadenza, conservazione
+  - Materiale: etichetta in PE bianco lucido, resistente all'umidità del frigo
+  - Dimensioni consigliate: 100x150mm (applicata sulla busta sottovuoto)`,
+        4: `- **Design del Packaging di Spedizione (Cartone da 10 Unità)**: Il cartone che arriva in cucina deve ispirare fiducia e praticità:
+  - **Fronte**: Logo + nome prodotto + 'Prodotto Artigianalmente a Rimini (RN)' + icone: ❄️ Conservare 2-4°C | 🚫 Non congelare (variante fresca) | ✅ Senza conservanti
+  - **Retro**: Istruzioni di cottura per 4 tipi di forno (legna, gas, elettrico, combinato)
+  - **Laterale**: QR code → rimanda alla scheda tecnica completa online
+  - Stampa: offset 4 colori su cartone avana riciclato 360g/mq (comunica sostenibilità)`,
+        5: `- **Design del Sito Web One-Page**: Struttura della homepage in 5 sezioni:
+  1. **Hero**: Foto grande del prodotto + headline 'Le basi pizza artigianali che mancavano alla tua cucina'
+  2. **Chi siamo**: Foto del laboratorio + storia in 3 righe
+  3. **Prodotti**: Card per ogni formato disponibile
+  4. **Perché sceglierci**: 3 benefit chiave + testimonianze clienti
+  5. **Richiedi un campione gratuito**: Form con nome, attività, indirizzo e telefono
+- Strumento consigliato: Carrd.co (19€/anno) o Webflow (gratis piano base).`,
+        6: `- **Template Comunicazione WhatsApp Business**: Modelli di messaggio pre-approvati per la comunicazione professionale con i clienti:
+  - Conferma ordine: *'Ciao [Nome], ordine confermato! Consegniamo [X] basi [formato] giovedì [data] entro le [ora]. Totale: [importo]€. Buona giornata!'*
+  - Reminder pagamento: *'Ciao [Nome], ti ricordo la fattura n.[X] del [data] pari a [importo]€. Se vuoi pagare con bonifico, l'IBAN è [IBAN]. Grazie!'*
+  - Nuovo prodotto: *'Ciao [Nome], abbiamo appena lanciato la base integrale con Senatore Cappelli. Ti mando 5 campioni gratis con la prossima consegna. Vuoi provarla?'*`,
+        7: `- **Ottimizzazione Fotografica del Prodotto**: Sessione fotografica professionale con food photographer (costo: 300-600€ per mezza giornata, 20-30 immagini ad alta risoluzione). Scatti necessari:
+  - Base cruda (su fondo bianco, shot top-down)
+  - Base precotta (stessa impostazione)
+  - Base in uso su teglia in forno (cucina professionale)
+  - Pizza finita con condimento su base del laboratorio (la più importante — mostra il risultato finale al cliente)
+  - Team in laboratorio con divise e macchinari (comunica professionalità e igiene)
+  - Packaging chiuso e aperto (comunicazione della qualità del confezionamento)`,
+        8: `- **Design System Completo**: Logo definitivo + brand guidelines (colori HEX/CMYK, font, regole di utilizzo), catalogo PDF A4 orizzontale stampato e digitale, etichetta CE approvata e pronta per la stampa, packaging cartone finalizzato, sito one-page pubblicato, template WhatsApp Business attivi. L'identità visiva è coerente su tutti i touchpoint del cliente B2B.`
+      }
+    };
 
     // 1. DATABASE DI ANALISI SPECIFICHE PER IL CASO PIZZA VENDING (11 Agenti x 8 Fasi)
     const pizzaVendingAnalyses = {
@@ -1923,6 +2340,12 @@ const LocalAgentSimulationEngine = {
         phaseAnalysis = pizzaVendingAnalyses[agentKey][phase];
       } else {
         phaseAnalysis = `- **Analisi Fase ${phase}**: Focus dipartimentale per la gestione logistica ed operativa del distributore automatico a Gran Canaria.`;
+      }
+    } else if (isPizzaLabB2b) {
+      if (pizzaLabB2bAnalyses[agentKey] && pizzaLabB2bAnalyses[agentKey][phase]) {
+        phaseAnalysis = pizzaLabB2bAnalyses[agentKey][phase];
+      } else {
+        phaseAnalysis = `- **Analisi Fase ${phase}**: Pianificazione operativa specifica per il laboratorio di produzione basi pizza B2B, con focus su produzione, conformità HACCP e acquisizione clienti HoReCa.`;
       }
     } else {
       if (generalAnalyses[agentKey] && generalAnalyses[agentKey][phase]) {

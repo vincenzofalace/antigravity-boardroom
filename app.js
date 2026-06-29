@@ -57,7 +57,7 @@ let state = {
     attachedFile: null,  // { name, type, size, content }
     attachedImage: null  // { mimeType, data }
   },
-  enabledAgents: ["cmo", "cfo", "cto", "coo", "capital", "clo", "cco", "cso", "cpo", "sourcing", "sales", "designer"], // Tutti abilitati di default
+  enabledAgents: ["cmo", "cfo", "cto", "coo", "capital", "clo", "cco", "cso", "cpo", "sourcing", "sales", "designer", "legal_realestate", "tax_specialist", "tax_optimizer", "compliance_auditor"], // Tutti abilitati di default
   chatHistory: [],
   contributions: {}, // Struttura: { phase: { agentKey: text } }
   orchestratorOutputs: {}, // Struttura: { phase: { text: "", questions: [] } }
@@ -140,7 +140,11 @@ const AGENT_METADATA = {
   cpo: { name: "CPO / Product Management", role: "Roadmap Prodotto & Specifiche MVP", color: "#f43f5e", icon: "📦" },
   sourcing: { name: "Sourcing & Logistics", role: "Fornitori, Catena di Approvvigionamento & MOQ", color: "#84cc16", icon: "🚛" },
   sales: { name: "Head of Sales & Copy", role: "Funnel di Vendita & Copywriting Persuasivo", color: "#3b82f6", icon: "🗣️" },
-  designer: { name: "UI/UX & Web Designer", role: "Design Visivo, Layout Web & Esperienza Utente", color: "#ec4899", icon: "✨" }
+  designer: { name: "UI/UX & Web Designer", role: "Design Visivo, Layout Web & Esperienza Utente", color: "#ec4899", icon: "✨" },
+  legal_realestate: { name: "Avv. Specialista Diritto Immobiliare", role: "Legge 39/1989, Art. 348 C.P. & Contrattualistica Immobiliare", color: "#b91c1c", icon: "🏛️" },
+  tax_specialist: { name: "Consulente Fiscale & Sostituto d'Imposta", role: "Ritenuta d'Acconto, CU, Prestazioni Occasionali & INPS", color: "#0f766e", icon: "🧾" },
+  tax_optimizer: { name: "Pianificatore Fiscale & Ottimizzazione Tasse", role: "Regime Forfettario, ATECO, S.r.l. & Risparmio Fiscale", color: "#059669", icon: "💰" },
+  compliance_auditor: { name: "Compliance Auditor & Risk Manager", role: "Audit Testi, Coerenza Documentale & Rischio Penale Zero", color: "#7c3aed", icon: "🔍" }
 };
 
 // Definizioni dei sotto-team collaborativi dipartimentali per ciascun agente
@@ -251,6 +255,42 @@ const AGENT_SUBTEAMS = {
       { name: "Claudio Rossi", role: "Frontend Developer", avatar: "👨‍💻" },
       { name: "Valeria Neri", role: "Visual & Interaction Designer", avatar: "👩‍🎨" },
       { name: "Daniele Moretti", role: "UX Researcher & Optimizer", avatar: "📊" }
+    ]
+  },
+  legal_realestate: {
+    teamName: "Studio Legale Specializzato in Diritto Immobiliare",
+    members: [
+      { name: "Avv. Marco Ferretti", role: "Penalista Specializzato Art. 348 C.P.", avatar: "👨‍⚖️" },
+      { name: "Avv.ssa Giulia Mancini", role: "Contrattualista Immobiliare & REA", avatar: "👩‍⚖️" },
+      { name: "Avv. Roberto Bianchi", role: "Esperto Legge 39/1989 & Giurisprudenza", avatar: "⚖️" },
+      { name: "Dott.ssa Elena Parisi", role: "Compliance Officer Antiriciclaggio", avatar: "🛡️" }
+    ]
+  },
+  tax_specialist: {
+    teamName: "Team Fiscale & Sostituto d'Imposta",
+    members: [
+      { name: "Dott. Alessandro Rossi", role: "Fiscalista Prestazioni Occasionali", avatar: "🧾" },
+      { name: "Dott.ssa Marta Colombo", role: "Specialista Sostituto d'Imposta & F24", avatar: "👩‍💼" },
+      { name: "Dott. Fabio Esposito", role: "Consulente Codici ATECO & S.r.l.", avatar: "👨‍💼" },
+      { name: "Dott.ssa Valentina Costa", role: "Esperta Fatturazione Elettronica B2B", avatar: "📑" }
+    ]
+  },
+  tax_optimizer: {
+    teamName: "Team di Pianificazione Fiscale & Ottimizzazione Tributaria",
+    members: [
+      { name: "Dott. Giorgio Marchetti", role: "Commercialista Strategico & Regime Forfettario", avatar: "💰" },
+      { name: "Dott.ssa Federica Longo", role: "Specialista Startup Innovative & Agevolazioni", avatar: "🚀" },
+      { name: "Dott. Nicola Ferrara", role: "Esperto IRES/IRAP & Strutture Societarie", avatar: "📊" },
+      { name: "Dott.ssa Beatrice Russo", role: "Consulente Previdenziale INPS & Gestione Separata", avatar: "🏦" }
+    ]
+  },
+  compliance_auditor: {
+    teamName: "Team di Compliance Audit & Risk Management",
+    members: [
+      { name: "Dott.ssa Sara Vitali", role: "Lead Compliance Auditor", avatar: "🔍" },
+      { name: "Dott. Lorenzo Marini", role: "Document Review Specialist", avatar: "📋" },
+      { name: "Avv.ssa Chiara Gatti", role: "Legal Copy Reviewer", avatar: "✍️" },
+      { name: "Dott. Andrea Fabbri", role: "Regulatory Risk Analyst", avatar: "⚠️" }
     ]
   }
 };
